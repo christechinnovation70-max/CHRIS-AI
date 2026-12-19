@@ -98,3 +98,6 @@ Thumbs.db
 *.log
 *.tmp
 *.temp
+# Local Hugging Face caches and inspection outputs
+/hf-cache/
+/foundation-report.json

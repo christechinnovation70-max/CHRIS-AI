@@ -19,3 +19,5 @@ jobs:
           python-version: "3.11"
       - name: Validate structure and policy
         run: python scripts/validate_project.py
+      - name: Test foundation integration
+        run: python -m unittest discover -s tests/unit -v

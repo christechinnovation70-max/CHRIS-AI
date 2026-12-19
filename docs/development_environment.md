@@ -1,5 +1,7 @@
 # Development environment inspection
 
+> Historical inspection: branch, architecture and random-initialization assumptions below describe the earlier foundation, not the current hybrid specification. See [repository audit](REPOSITORY_AUDIT.md) and [architecture](architecture.md).
+
 **Inspection date:** 2026-12-19 (UTC). These are observations from the Arena workspace at inspection time, not guarantees about another host or a future session. See [`resource_feasibility_report.md`](resource_feasibility_report.md) for the full recorded report and commands.
 
 **Language scope:** CHRIS-AI specializes in Bemba and Nyanja only; English is a supporting language. Tonga, Lozi, and other Zambian languages are excluded.

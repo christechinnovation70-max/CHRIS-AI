@@ -1,0 +1,9 @@
+# Phase 1 status — 2026-12-19
+
+Incomplete; human review requested, not Phase 2 authorization.
+
+- Audited current branch and all Development files before implementation; Development's foundation was brought into this branch without discarding its history.
+- Added an immutable-revision checkpoint inspection entry point and a stage registry; revised superseded random-initialization policies and preserved the existing validator's applicable checks.
+- Ran `python3 scripts/validate_project.py`: passed. Ran `python3 -m unittest discover -s tests/unit -v`: 3 tests passed with mocked libraries. Tests do not establish that a real checkpoint loads.
+- This sandbox cannot reach Hugging Face and has none of the foundation dependencies installed. Neither the pinned dependency combination nor checkpoint download/load, model architecture/count, tokenizer, license or upstream integrity has been verified. Local SHA-256 is an inventory, not proof of authenticity. No training or benchmarks were run.
+- Before completing Phase 1: in a network-enabled environment resolve/lock and test compatible dependencies, select and verify an immutable upstream revision and license/attribution, download and load the actual checkpoint, compare its integrity against independently trusted values, record the resulting inspection and perform a real integration test. Keep model files outside Git. Then obtain human approval before Phase 2.

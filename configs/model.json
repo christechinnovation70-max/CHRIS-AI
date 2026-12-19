@@ -1,19 +1,10 @@
 {
-  "status": "experimental_initial_estimates_not_benchmarked",
-  "architecture": "decoder_only_transformer",
-  "vocabulary_size": 16000,
-  "context_length": 512,
-  "embedding_dimension": 512,
-  "attention_heads": 8,
-  "transformer_layers": 8,
-  "initial_parameter_target": 35000000,
-  "parameter_target_note": "Rough experimental target only; actual parameter count depends on tokenizer, embedding tying, and implementation details.",
-  "special_tokens": {
-    "unknown": "<unk>",
-    "beginning_of_sequence": "<bos>",
-    "end_of_sequence": "<eos>",
-    "padding": "<pad>"
-  },
+  "status": "foundation_integration_unverified",
+  "source": "HuggingFaceTB/SmolLM2-360M",
+  "revision": null,
+  "revision_note": "Supply and record an independently verified immutable upstream commit before loading.",
+  "initialization": "pretrained",
+  "tokenizer": "original_pretrained",
   "languages": {
     "primary_supported": ["bem", "nya"],
     "supporting": ["eng"],
