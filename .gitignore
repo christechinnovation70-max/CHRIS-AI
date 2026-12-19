@@ -1,0 +1,100 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local Python tooling
+.venv/
+venv/
+env/
+ENV/
+.python-version.local
+
+# Local environment, credentials, and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+secrets.*
+
+# Datasets: never commit downloaded/raw or generated corpora
+/datasets/raw/
+/datasets/processed/
+/datasets/interim/
+/datasets/external/
+/datasets/*.jsonl
+/datasets/*.csv
+/datasets/*.tsv
+/datasets/*.txt
+
+# Model artifacts and checkpoints
+*.ckpt
+*.checkpoint
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.tflite
+*.gguf
+/checkpoints/
+/model/weights/
+/model/exports/
+
+# C++ / CMake build outputs
+/build/
+/cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+compile_commands.json
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+
+# Android / Gradle outputs and caches
+.gradle/
+**/.gradle/
+**/build/
+local.properties
+*.apk
+*.aab
+*.dex
+*.class
+.externalNativeBuild/
+.cxx/
+
+# IDE and editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Generated benchmark output (keep benchmark code/configuration)
+/benchmarks/results/
+/benchmarks/output/
+*.benchmark.json
+*.benchmark.csv
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp

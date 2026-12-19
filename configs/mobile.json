@@ -1,0 +1,18 @@
+{
+  "status": "experimental_planning_values_unverified",
+  "android_target": {
+    "minimum_sdk": 24,
+    "target_sdk": "set_at_implementation_time"
+  },
+  "abi": "armeabi-v7a",
+  "cpp_standard": "C++17",
+  "jni": {
+    "enabled_in_planned_app": true,
+    "implementation_status": "not_implemented"
+  },
+  "memory_budget_mb": 512,
+  "memory_budget_note": "Experimental ceiling for planning only; validate on representative ARMv7 devices before committing to it.",
+  "model_format": "undefined_pending_portable_format_design",
+  "quantization": "not_selected",
+  "notes": "No Android SDK, app, JNI bridge, C++ inference runtime, or model artifact is present in Phase 1."
+}
