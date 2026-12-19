@@ -1,0 +1,16 @@
+{
+  "status": "not_acquired_template_only",
+  "expected_model_id": "HuggingFaceTB/SmolLM2-360M",
+  "upstream_revision": null,
+  "public_access_verified": false,
+  "official_model_card_reviewed": false,
+  "license_verified": false,
+  "license_identifier": null,
+  "attribution": null,
+  "acquisition_time_utc": null,
+  "file_inventory": [],
+  "upstream_integrity_comparisons": [],
+  "transfer_verification": "not_performed",
+  "local_loading": "not_performed",
+  "sha256_manifest_sha256": null
+}

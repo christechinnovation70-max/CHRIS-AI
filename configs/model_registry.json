@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "entries": [
+    {"stage": "pretrained", "model_id": "HuggingFaceTB/SmolLM2-360M", "revision": null, "status": "not_verified"},
+    {"stage": "continued_pretraining", "status": "not_created"},
+    {"stage": "supervised_finetuning", "status": "not_created"},
+    {"stage": "production_release", "status": "not_created"}
+  ]
+}

@@ -1,5 +1,7 @@
 # Phase 1 resource and feasibility report
 
+> Historical inspection: branch, architecture and random-initialization assumptions below describe the earlier foundation, not the current hybrid specification. See [repository audit](REPOSITORY_AUDIT.md) and [architecture](architecture.md).
+
 **Inspection date:** 2026-12-19 (UTC)
 **Repository:** `christechinnovation70-max/CHRIS-AI` (GitHub reports `isPrivate: false`, default branch `main`)
 **Scope:** read-only environment/repository inspection plus Phase 1 scaffolding. No training was run and no software was installed.

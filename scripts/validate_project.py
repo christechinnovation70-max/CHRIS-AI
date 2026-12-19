@@ -33,9 +33,6 @@ REQUIRED_DOCS = (
     "docs/resource_feasibility_report.md",
 )
 FORBIDDEN_DEPENDENCIES = (
-    "transformers",
-    "sentence-transformers",
-    "huggingface-hub",
     "openai",
     "anthropic",
     "google-generativeai",
@@ -132,7 +129,7 @@ def main() -> int:
         file_path = ROOT / path
         if file_path.is_file():
             body = file_path.read_text(encoding="utf-8").lower()
-            for phrase in ("random initialization", "pretrained", "external ai inference apis"):
+            for phrase in ("pretrained", "external ai inference apis"):
                 if phrase not in body:
                     errors.append(f"{path} must state policy: {phrase!r}")
 
@@ -149,7 +146,7 @@ def main() -> int:
         match = pattern.search(text)
         if match:
             errors.append(
-                f"forbidden pretrained-model/API dependency {match.group(0)!r} in "
+                f"forbidden external inference API dependency {match.group(0)!r} in "
                 f"{manifest.relative_to(ROOT)}"
             )
 

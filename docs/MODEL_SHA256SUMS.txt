@@ -1,0 +1,2 @@
+# Placeholder only: no real checkpoint files have been acquired or hashed.
+# This is intentionally not a valid manifest. Generate the manifest on the trusted acquisition host.

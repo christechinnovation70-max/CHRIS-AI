@@ -1,0 +1,5 @@
+# Direct dependencies; resolve and lock transitive dependencies for each deployment platform.
+torch==2.5.1
+transformers==4.46.3
+huggingface-hub==0.26.5
+safetensors==0.4.5
