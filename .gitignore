@@ -101,3 +101,6 @@ Thumbs.db
 # Local Hugging Face caches and inspection outputs
 /hf-cache/
 /foundation-report.json
+# External checkpoint imports (including metadata that may expose local paths)
+/model/imports/snapshot/
+/model/imports/records/

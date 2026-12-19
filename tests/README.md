@@ -1,3 +1,5 @@
 # Tests
 
-Run `python3 scripts/validate_project.py` for the existing stdlib structure, scope, policy and Git-ignore checks. Run `python3 -m unittest discover -s tests/unit -v` for foundation integration unit tests. The tests mock Hugging Face dependencies and do not download or load a real model; actual checkpoint integration remains a separate required network-enabled test.
+- `python scripts/validate_project.py` checks the existing stdlib structure and policies.
+- `python -m unittest discover -s tests/unit -v` tests manifest, layout, tampering and mocked integration behavior without ML dependencies.
+- After `pip install -r requirements-foundation.txt`, run `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python -m unittest discover -s tests/integration -v`. This generates and loads a tiny synthetic Llama safetensors checkpoint and tokenizer; it does not use or validate real SmolLM2 weights. The integration test is skipped if the dependencies are absent.

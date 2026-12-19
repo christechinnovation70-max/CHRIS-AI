@@ -21,3 +21,17 @@ jobs:
         run: python scripts/validate_project.py
       - name: Test foundation integration
         run: python -m unittest discover -s tests/unit -v
+  synthetic-checkpoint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install pinned foundation dependencies
+        run: python -m pip install -r requirements-foundation.txt
+      - name: Test synthetic local checkpoint offline
+        env:
+          HF_HUB_OFFLINE: "1"
+          TRANSFORMERS_OFFLINE: "1"
+        run: python -m unittest discover -s tests/integration -v
