@@ -62,3 +62,7 @@ HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 python src/model/local_checkpoint.py --s
 The load path re-verifies all files before loading, requires a Llama config and roughly 300–400 million parameters, uses `local_files_only=True`, `trust_remote_code=False`, `use_safetensors=True`, and rejects loading errors and missing/unexpected/mismatched keys. It records file sizes, hashes, model type, parameter count and tokenizer metadata. It does not prove a manifest is authentic, prove files are the specified upstream revision, or substitute for upstream license/provenance review. Validate that the config and tokenizer match the official model card and review the loader output. Record the outcome, environment, time and any exceptions in the verification report. Do not train on failure.
 
 The earlier `src/model/foundation.py` is an online inspection prototype and does not implement the authenticated-transfer gate; use the above offline path for imported checkpoints.
+
+## Real-model integration gate
+
+After transfer and independent review, use [the real-model import checklist](REAL_MODEL_INTEGRATION_CHECKLIST.md) for dependency requirements, provenance-to-manifest binding, the explicitly gated offline integration test, tokenizer inspection and baseline procedure. The architecture inspection report is a template until the verified checkpoint is available. Do not run the real-model test or benchmark early.

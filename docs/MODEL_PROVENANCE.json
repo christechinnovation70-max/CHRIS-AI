@@ -11,5 +11,6 @@
   "file_inventory": [],
   "upstream_integrity_comparisons": [],
   "transfer_verification": "not_performed",
-  "local_loading": "not_performed"
+  "local_loading": "not_performed",
+  "sha256_manifest_sha256": null
 }

@@ -1,5 +1,7 @@
 """Real offline loading with a tiny synthetic model, not SmolLM2 weights."""
 import importlib.util
+import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +10,9 @@ from unittest.mock import patch
 spec = importlib.util.spec_from_file_location("local_checkpoint", Path(__file__).resolve().parents[2] / "src/model/local_checkpoint.py")
 local = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(local)
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src/model'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'scripts/evaluate'))
+import real_baseline
 
 try:
     import torch
@@ -40,6 +45,19 @@ class SyntheticCheckpointTests(unittest.TestCase):
             self.assertEqual(result['model_type'], 'llama')
             self.assertGreater(result['parameter_count'], 0)
             self.assertIn('model.safetensors', result['files'])
+            # End-to-end harness check with synthetic weights only; never report as a real baseline.
+            provenance = root / 'provenance.json'
+            provenance.write_text(json.dumps({'expected_model_id': real_baseline.MODEL_ID,
+                'upstream_revision': 'a' * 40, 'official_model_card_reviewed': True,
+                'license_verified': True, 'transfer_verification': 'passed',
+                'sha256_manifest_sha256': real_baseline.checkpoint.sha256(manifest)}))
+            fixtures = Path(__file__).resolve().parents[2] / 'evaluation/fixtures'
+            with patch.dict('os.environ', {'CHRIS_REAL_MODEL': '1', 'HF_HUB_OFFLINE': '1', 'TRANSFORMERS_OFFLINE': '1'}), \
+                 patch.object(real_baseline.checkpoint, 'MIN_PARAMS', 1), \
+                 patch.object(real_baseline.checkpoint, 'MAX_PARAMS', 100_000):
+                report = real_baseline.run(snapshot, manifest, provenance, fixtures, repeats=1, max_new_tokens=1)
+            self.assertEqual(report['tokenizer']['assessments']['bem']['status'], 'not_assessed')
+            self.assertEqual(len(report['benchmark']['generation_seconds']), 1)
             (snapshot / 'model.safetensors').write_bytes(b'tampered')
             with self.assertRaisesRegex(ValueError, 'mismatch'):
                 local.load_verified(snapshot, manifest)

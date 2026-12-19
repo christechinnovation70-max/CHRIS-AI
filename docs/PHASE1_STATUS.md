@@ -11,3 +11,7 @@ Incomplete; human review requested, not Phase 2 authorization.
 ## Offline import preparation — 2026-12-19
 
 An external-checkpoint landing zone, manifest generator, strict SHA-256 and file-set verifier, and offline safetensors loader are now implemented. The existing foundation validator passed; 10 unit tests passed; one real synthetic tiny-Llama checkpoint loading test passed with `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1` and the pinned direct dependencies installed in a local virtual environment. This test does not validate SmolLM2. The manifest must be authenticated independently and the snapshot protected from concurrent writes. The upstream revision, license, model card, real weights and actual model loading remain unverified; acquisition and Phase 1 are still incomplete.
+
+## Real-model readiness preparation
+
+Added a gated offline real-model test, baseline/inspection harness, import checklist and empty human-review-only language fixtures. Real-model integration, architecture inspection, tokenizer measurements and inference benchmarks remain **not performed** pending the verified external checkpoint. Synthetic testing of the harness is not evidence about SmolLM2.
